@@ -1,5 +1,10 @@
 spring:
   application:
     name: journalApp
+
   mongodb:
-    uri: mongodb://localhost:27017/journaldb
+    uri: mongodb://localhost:27017/journal_db
+
+  data:
+    mongodb:
+      auto-index-creation: true
