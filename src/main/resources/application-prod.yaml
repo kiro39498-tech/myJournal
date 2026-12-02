@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: journalApp
+
+  mongodb:
+    uri: mongodb+srv://vigneshyellapu_db_user:rA35fnnn6uXXUpze@cluster0.aakt8b2.mongodb.net/journal_db
+
+  data:
+    mongodb:
+      auto-index-creation: true
