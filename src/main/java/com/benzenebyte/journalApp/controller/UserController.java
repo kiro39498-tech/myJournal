@@ -1,8 +1,10 @@
 package com.benzenebyte.journalApp.controller;
 
 
+import com.benzenebyte.journalApp.api.response.WeatherResponse;
 import com.benzenebyte.journalApp.entity.User;
 import com.benzenebyte.journalApp.service.UserService;
+import com.benzenebyte.journalApp.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,13 +21,19 @@ public class UserController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private WeatherService weatherService;
+
     @GetMapping
     public ResponseEntity<?> getAll() {
-        List<User> all = userService.getAll();
-        if(all != null) {
-            return new ResponseEntity<>(all, HttpStatus.OK);
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String userName = authentication.getName();
+        String greeting = "";
+        WeatherResponse weatherResponse = weatherService.getMyWeather("Visakhapatnam");
+        if(weatherResponse != null) {
+            greeting = "Weather feels like " +weatherResponse.getCurrent().getFeelslike();
         }
-        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>("Hi " + userName + greeting, HttpStatus.OK);
     }
 
     @PutMapping
