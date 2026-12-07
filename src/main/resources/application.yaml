@@ -7,3 +7,7 @@ logging:
     com:
       benzenebyte:
         journalApp: ERROR
+
+weather:
+  api:
+    key: 2db8be601d6d0067ff8de2edb337f099
